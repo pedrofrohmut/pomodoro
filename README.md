@@ -1,1 +1,1 @@
-# pomodoro
+# My Pomodoro Clock

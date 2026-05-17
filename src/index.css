@@ -1,0 +1,75 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body,
+#root {
+    min-height: 100vh;
+}
+
+#root {
+    --bg-color: #002244;
+    --bg-color-lighter: #004466;
+    --accend-color: #00ffcc;
+    --border-radius: 5px;
+    --fw-regular: 400;
+    --fw-bold: 600;
+    background-color: var(--bg-color);
+    color: var(--accend-color);
+    padding-top: 12vh;
+}
+
+.clock-wrapper {
+    width: 450px;
+    margin: 0 auto;
+}
+
+.pomodoro-title {
+    margin-bottom: 0.4rem;
+}
+
+.clock-container {
+    border: 2px solid var(--accend-color);
+    border-radius: var(--border-radius);
+    padding: 1.4em;
+}
+
+.option-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+}
+
+.option-buttons button {
+    border: 1px solid var(--accend-color);
+    border-radius: var(--border-radius);
+    background-color: var(--bg-color);
+    color: var(--accend-color);
+    padding: 0.32rem 1rem 0.42rem;
+    font-size: 0.75rem;
+}
+
+.option-buttons button.active {
+    background-color: var(--bg-color-lighter);
+}
+
+.display {
+    font-size: 3.5rem;
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.start {
+    background-color: var(--accend-color);
+    color: var(--bg-color);
+    border: 0;
+    border-radius: var(--border-radius);
+    font-size: 1.4rem;
+    font-weight: var(--fw-bold);
+    letter-spacing: 1px;
+    padding: 0.5rem 1.8rem;
+    display: block;
+    margin: 1.8rem auto 0;
+}
