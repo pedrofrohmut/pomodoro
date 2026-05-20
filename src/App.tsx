@@ -1,4 +1,4 @@
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 enum TimerType {
   POMODORO = "pomodoro",
@@ -27,6 +27,7 @@ const App = () => {
   const [isRunning, setIsRunning] = useState<boolean>(false)
   const [timerType, setTimerType] = useState<TimerType>(TimerType.POMODORO)
   const [timerN, setTimerN] = useState<number>(25 * MINUTE)
+  const [formatted, setFormatted] = useState<string>("99:99")
 
   const timerInterval = useRef<number>(0)
 
@@ -69,15 +70,15 @@ const App = () => {
     setIsRunning(true)
     timerInterval.current = setInterval(() => {
       setTimerN((prev) => (prev > 0 ? prev - SECOND : prev))
-    }, 1000)
+    }, 20)
   }
 
-  const handleDisplayText = (): string => {
-    if (timerN <= 0 && isRunning) {
+  useEffect(() => {
+    if (timerN === 0) {
       stopIt()
     }
-    return formatTime(timerN)
-  }
+    setFormatted(formatTime(timerN))
+  }, [timerN])
 
   const handleStartText = (): string => (isRunning ? "Pause" : timerN > 0 ? "Start" : "Reset")
 
@@ -107,7 +108,7 @@ const App = () => {
           </button>
         </div>
 
-        <div className="display">{handleDisplayText()}</div>
+        <div className="display">{formatted}</div>
 
         <button onClick={handleStartStop} className="start">
           {handleStartText()}
