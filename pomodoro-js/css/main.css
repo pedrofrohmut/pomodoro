@@ -44,8 +44,13 @@ body {
 }
 
 main {
+    --side-space: 1rem;
+    /* Always have some space at sides */
+    width: calc(100% - (var(--side-space) * 2));
+
     min-width: 330px;
     max-width: 380px;
+
     margin: 1.75rem auto 0;
 }
 
