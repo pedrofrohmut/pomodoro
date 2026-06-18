@@ -1,0 +1,98 @@
+:root {
+    font-size: 16px;
+
+    /*
+      https://github.com/morhetz/gruvbox
+      Gruvbox color pallete
+     */
+    --dark-gray: #282828;
+    --light-gray: #ebdbb2;
+    --green: #b8bb26;
+    --yellow: #fab22f;
+    --red: #fb4934;
+    --light-blue: #83a598;
+    --blue: #458588;
+    --purple: #d3869b;
+    --white: #e0e2ea;
+    --gray: #928374;
+    --orange: #fe8019;
+    --medium-gray: #504945;
+
+    /* Custom colors */
+    --darker-gray: #181818;
+
+    --fw-light: 300;
+    --fw-regular: 500;
+    --fw-bold: 700;
+    --fw-bolder: 900;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    min-height: 100vh;
+}
+
+body {
+    font-family: "Montserrat", sans-serif;
+    font-weight: var(--fw-regular);
+    color: var(--light-gray);
+    background-color: var(--dark-gray);
+}
+
+main {
+    min-width: 330px;
+    max-width: 380px;
+    margin: 1.75rem auto 0;
+}
+
+h1 {
+    margin-bottom: 1rem;
+    color: var(--blue);
+}
+
+.pomodoro__container {
+    border: 3px solid var(--green);
+    border-radius: 0.6rem;
+    padding: 1.5rem;
+}
+
+.pomodoro__buttons {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+}
+
+.pomodoro__buttons button {
+    background-color: var(--light-blue);
+    color: var(--dark-gray);
+    font-size: 0.9rem;
+    font-weight: var(--fw-regular);
+    padding: 0.3rem 0.5rem;
+    border: 0;
+    border-radius: 0.4rem;
+}
+
+.pomodoro__display {
+    color: var(--light-gray);
+    font-size: 3.8rem;
+    text-align: center;
+    padding: 1rem 0;
+}
+
+.pomodoro__start {
+    background-color: var(--red);
+    color: var(--dark-gray);
+    font-size: 1.3rem;
+    font-weight: var(--fw-bold);
+    padding: 0.4rem 1.2rem 0.5rem;
+    border: 0;
+    border-radius: 0.4rem;
+
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+}
